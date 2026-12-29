@@ -59,14 +59,19 @@ export function activate(context: vscode.ExtensionContext) {
 			view.webview.options = {enableScripts: true};
 			view.webview.html = `
 			<div id="container", style="padding:3px">
-			<div style="height:150px; width:150px; backgroud-color:gray">
-			</div>
-			<h2 id="title" style="margin-bottom:0">That's life</h2>
-			<hp id="artist" style="margin-top:4px">Michael Bublé</hp>
+			<img id="cover" alt="" style="width:150px; height:150px; background-color:gray">
+			<h2 id="title" style="margin-bottom:0">Nothing playing</h2>
+			<p id="artist" style="margin-top:4px">By no one</p>
 			</div>
 			<script>
 			window.addEventListener('message', (event) => {
 				document.getElementById('title').textContent = event.data.title;
+				document.getElementById('artist').textContent = event.data.artist;
+				if(event.data.cover){
+					document.getElementById('cover').setAttribute('src',event.data.cover);
+				}else{
+					document.getElementById('cover').removeAttribute('src')
+				}
 				});
 			</script>
 			`;
@@ -75,7 +80,7 @@ export function activate(context: vscode.ExtensionContext) {
 			vscode.window.showInformationMessage("Got accesss token");
 			const item = await getCurrentlyPlaying(tokens.access_token);
 			if(item){
-				view.webview.postMessage({title:item.name})
+				view.webview.postMessage({title:item.name, artist:item.artists.map((artist) => artist.name).join(', '), cover:item.album.images[0]?.url});
 			}
 		}
 	};
