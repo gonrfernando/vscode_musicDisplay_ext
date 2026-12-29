@@ -16,8 +16,22 @@
       {
         "command": "musicdisplay.helloWorld",
         "title": "Hello World"
+      },
+      {
+        "command": "musicdisplay.login",
+        "title" : "Login with Spotify"
       }
-    ]
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {"id":"musicdisplay", "title": "Music Display", "icon": "$(music)"}
+      ]
+    },
+    "views": {
+      "musicdisplay": [
+        { "type": "webview", "id": "musicdisplay.nowPlaying", "name": "Now Playing", "icon": "$(music)"}
+      ]
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
