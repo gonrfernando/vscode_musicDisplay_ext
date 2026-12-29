@@ -58,10 +58,23 @@ export function activate(context: vscode.ExtensionContext) {
 			let refresh_token = await context.secrets.get("spotify.refresh_token");
 			view.webview.options = {enableScripts: true};
 			view.webview.html = `
-			<div id="container", style="padding:3px">
-			<img id="cover" alt="" style="width:150px; height:150px; background-color:gray">
-			<h2 id="title" style="margin-bottom:0">Nothing playing</h2>
-			<p id="artist" style="margin-top:4px">By no one</p>
+			<style>
+			body { background-color: #141313; color: white; font-family: sans-serif; margin-top:15px }
+				#container { padding: 10px; border-radius:4px; background-color:#141313}
+				#cover {
+					border-radius:4px;
+					display: block;
+					margin: 0 auto;
+					width: min(100%, 200px);
+					heigth: min(100%, 200px);
+					aspect-ratio: 1 / 1;
+					background-color: gray;
+				}
+			</style>
+			<div id="container">
+				<img id="cover" alt="" style="width:100%; aspect-ratio:1 / 1; background-color:gray">
+				<h2 id="title" style="margin-bottom:0">Nothing playing</h2>
+				<p id="artist" style="margin-top:4px">By no one</p>
 			</div>
 			<script>
 			window.addEventListener('message', (event) => {
