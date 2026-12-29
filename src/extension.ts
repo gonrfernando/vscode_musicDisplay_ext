@@ -1,7 +1,8 @@
 // The module 'vscode' contains the VS Code extensibility API
 // Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
-import { exchangeCode, openLogin } from './spotifyAuth';
+import { exchangeCode, openLogin, refreshAccessToken } from './spotifyAuth';
+import { getCurrentlyPlaying } from './spotifyPlayer';
 
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
@@ -70,10 +71,12 @@ export function activate(context: vscode.ExtensionContext) {
 			</script>
 			`;
 			if(!clientId || !clientSecret || !refresh_token) return;
+			const tokens = await refreshAccessToken(refresh_token, clientId, clientSecret);
 			vscode.window.showInformationMessage("Got accesss token");
-			setTimeout(() => {
-				view.webview.postMessage({ title: 'New song' });
-			}, 3000);
+			const item = await getCurrentlyPlaying(tokens.access_token);
+			if(item){
+				view.webview.postMessage({title:item.name})
+			}
 		}
 	};
 
