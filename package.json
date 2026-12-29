@@ -1,8 +1,13 @@
 {
+  "publisher": "gonrfernando",
+  "description": "Shows the song I'm playing on Spotify",
   "name": "musicdisplay",
   "displayName": "musicDisplay",
-  "description": "",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gonrfernando/vscode_musicDisplay_ext.git"
+  },
   "engines": {
     "vscode": "^1.146.0"
   },
@@ -13,10 +18,6 @@
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
-      {
-        "command": "musicdisplay.helloWorld",
-        "title": "Hello World"
-      },
       {
         "command": "musicdisplay.login",
         "title" : "Login with Spotify"

@@ -1,71 +1,24 @@
-# musicdisplay README
+# Music Display
 
-This is the README for your extension "musicdisplay". After writing up a brief description, we recommend including the following sections.
+A VS Code sidebar view that shows the album cover, title and artist of the song playing on my Spotify account.
 
-## Features
-
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
-
-For example if there is an image subfolder under your extension project workspace:
-
-\!\[feature X\]\(images/feature-x.png\)
-
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+A personal project to learn TypeScript, VS Code extensions and the Spotify Web API.
 
 ## Requirements
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+- A Spotify app in the developer dashboard (client ID and secret)
+- Redirect URI `http://127.0.0.1:8888/callback`
+- VS Code setting `"http.fetchAdditionalSupport": false` (without it, login hung on my machine)
 
-## Extension Settings
+## Usage
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+1. Run `Music Display: Log in` from the Command Palette.
+2. Enter the client ID and secret, then approve access in the browser.
+3. Open the Music Display icon in the Activity Bar. If it was already open, reload the window.
 
-For example:
+The view updates about every 2 seconds.
 
-This extension contributes the following settings:
+## Notes
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+- Spotify login expires after 6 months; log in again when it does.
+- Data and artwork are provided by Spotify.
