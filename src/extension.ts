@@ -55,7 +55,7 @@ export function activate(context: vscode.ExtensionContext) {
 		async resolveWebviewView(view: vscode.WebviewView) {
 			const clientId = await context.secrets.get("spotify.clientId");
 			const clientSecret = await context.secrets.get("spotify.clientSecret");
-			const refresh_token = await context.secrets.get("spotify.refresh_token");
+			let refresh_token = await context.secrets.get("spotify.refresh_token");
 			view.webview.options = {enableScripts: true};
 			view.webview.html = `
 			<div id="container", style="padding:3px">
@@ -76,12 +76,43 @@ export function activate(context: vscode.ExtensionContext) {
 			</script>
 			`;
 			if(!clientId || !clientSecret || !refresh_token) return;
-			const tokens = await refreshAccessToken(refresh_token, clientId, clientSecret);
-			vscode.window.showInformationMessage("Got accesss token");
-			const item = await getCurrentlyPlaying(tokens.access_token);
-			if(item){
-				view.webview.postMessage({title:item.name, artist:item.artists.map((artist) => artist.name).join(', '), cover:item.album.images[0]?.url});
-			}
+			let refreshToken: string = refresh_token
+			let accessToken = '';
+			let expiresAt = 0;
+			let timer: NodeJS.Timeout | undefined;
+			let stopped = false;
+
+			const poll = async () => {
+				try {
+					if(Date.now() >= expiresAt){
+						const tokens = await refreshAccessToken(refreshToken, clientId, clientSecret);
+						accessToken = tokens.access_token;
+						expiresAt = Date.now() + (tokens.expires - 60) * 1000;
+						if(tokens.refresh_token){
+							refreshToken = tokens.refresh_token;
+							await context.secrets.store('spotify.refresh_token', tokens.refresh_token);
+						}
+					}
+					const item = await getCurrentlyPlaying(accessToken);
+					if(item){
+						view.webview.postMessage({title:item.name, artist:item.artists.map((artist) => artist.name).join(', '), cover:item.album.images[0]?.url});
+					}else{
+						view.webview.postMessage({title:'Nothing playing', artist:'By no one'});
+					}
+				} catch (error) {
+					console.error(error);
+				}
+				if (!stopped) {
+					timer = setTimeout(poll, 1500);
+				}
+			};
+
+			view.onDidDispose(() => {
+				stopped = true;
+				clearTimeout(timer);
+			});
+
+			poll();
 		}
 	};
 
